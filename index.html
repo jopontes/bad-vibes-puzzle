@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Kitty - Bad Vibes Puzzle</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&family=Playfair+Display:ital@1&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="noise"></div>
+    <div class="container">
+        <header>
+            <h1>Bad Vibes Puzzle</h1>
+            <p>Carregue o peso da fofura triste...</p>
+        </header>
+
+        <main>
+            <div id="game-board" class="hidden">
+                <div class="puzzle-wrapper">
+                    <div id="puzzle-container"></div>
+                    <div class="reference-container">
+                        <h3>Referência</h3>
+                        <img src="Screenshot 2026-02-24 at 12.54.22.png" alt="Referencia" id="reference-img">
+                    </div>
+                </div>
+            </div>
+
+            <div id="start-screen" class="glass">
+                <div class="preview-img" style="background-image: url('Screenshot 2026-02-24 at 12.54.22.png')"></div>
+                <h2>Pronta para o desânimo?</h2>
+                <button id="start-btn">Iniciar Puzzle</button>
+            </div>
+        </main>
+
+        <footer id="congrats" class="hidden glass">
+            <div class="video-container">
+                <video id="success-video" loop muted playsinline>
+                    <source src="MicrosoftTeams-video2.mov" type="video/quicktime">
+                    Seu navegador não suporta vídeos.
+                </video>
+            </div>
+            <h2>Parabéns... eu acho.</h2>
+            <p>Escolha o próximo pesadelo:</p>
+            <div id="image-selection" class="image-grid"></div>
+            <div class="button-group" style="margin-top: 2rem;">
+                <button onclick="location.reload()">Recomeçar Tudo</button>
+            </div>
+        </footer>
+    </div>
+
+    <canvas id="fireworks-canvas"></canvas>
+
+    <audio id="success-audio" src="MicrosoftTeams-audio.m4a"></audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

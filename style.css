@@ -1,0 +1,214 @@
+:root {
+    --bg-color: #1a1517;
+    --accent-pink: #d8a7b1;
+    --dark-pink: #8e6c73;
+    --text-color: #e0d0d5;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Outfit', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    background: radial-gradient(circle at center, #2d2427 0%, #1a1517 100%);
+}
+
+.noise {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    z-index: 1000;
+}
+
+.container {
+    max-width: 1000px;
+    width: 90%;
+    z-index: 10;
+    text-align: center;
+    padding: 2rem;
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-pink);
+    text-shadow: 0 0 10px rgba(216, 167, 177, 0.3);
+}
+
+header p {
+    font-style: italic;
+    opacity: 0.7;
+    margin-bottom: 3rem;
+    letter-spacing: 1px;
+}
+
+.glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+#start-screen {
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.preview-img {
+    width: 100%;
+    height: 300px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    filter: grayscale(0.4) contrast(1.1) brightness(0.8);
+    border: 1px solid var(--glass-border);
+}
+
+h2 {
+    margin-bottom: 1.5rem;
+    font-weight: 300;
+}
+
+button {
+    background: transparent;
+    border: 1px solid var(--accent-pink);
+    color: var(--accent-pink);
+    padding: 1rem 2rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+button:hover {
+    background: var(--accent-pink);
+    color: var(--bg-color);
+    box-shadow: 0 0 20px rgba(216, 167, 177, 0.4);
+    transform: translateY(-2px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.puzzle-wrapper {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .puzzle-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+#puzzle-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 2px;
+    background: var(--glass-border);
+    padding: 2px;
+    border-radius: 15px;
+    overflow: hidden;
+    width: 100%;
+    max-width: 565px;
+    aspect-ratio: 565 / 573;
+    margin: 0 auto;
+    position: relative;
+    touch-action: none;
+}
+
+.puzzle-piece {
+    width: 100%;
+    height: 100%;
+    background-size: 400% 500%;
+    /* Important for fluid sizing */
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    border: 0.5px solid rgba(255, 255, 255, 0.1);
+}
+
+.puzzle-piece.selected {
+    filter: brightness(1.3) contrast(1.2);
+    box-shadow: inset 0 0 15px var(--accent-pink);
+    z-index: 10;
+}
+
+.puzzle-piece:active {
+    transform: scale(0.95);
+}
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.image-option {
+    aspect-ratio: 1;
+    background-size: cover;
+    background-position: center;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    filter: grayscale(0.6);
+}
+
+.image-option:hover {
+    filter: grayscale(0);
+    transform: scale(1.05);
+    border-color: var(--accent-pink);
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .puzzle-wrapper {
+        grid-template-columns: 1fr;
+    }
+
+    .reference-container {
+        display: none;
+        /* Hide reference text/img on small mobile to save space, or make it smaller */
+    }
+
+    #congrats {
+        width: 95vw;
+        padding: 1rem;
+    }
+
+    .video-container {
+        height: 250px;
+    }
+}
